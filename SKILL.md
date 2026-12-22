@@ -1,6 +1,6 @@
 ---
 name: anty-ai-slop
-description: Usuwa "AI slop" z designu i tekstu, czyli zestaw tików, po których od razu widać, że stronę, landing page, dashboard albo copy wygenerował model (fioletowe gradienty, kremowe tło, strzałki na każdym przycisku, jedno słowo kursywą w nagłówku, rozmyte poświaty, trzy karty z ikonami, zmyślone statystyki, "quiet", "real", zdania z dwóch słów). Użyj zawsze, gdy budujesz lub poprawiasz UI, stronę, landing, dashboard, komponent albo copy na stronę, gdy użytkownik prosi o "unslop", "de-slop", "żeby nie wyglądało jak AI", "anty ai", "po ludzku", o review designu lub tekstu pod kątem AI-owości, albo gdy wkleja zrzut, HTML/CSS/React lub tekst do oceny. Działa po polsku i po angielsku.
+description: Usuwa "AI slop" z designu i tekstu, czyli zestaw tików, po których od razu widać, że stronę, landing page, dashboard albo copy wygenerował model (fioletowe gradienty, kremowe tło, strzałki na każdym przycisku, jedno słowo kursywą w nagłówku, rozmyte poświaty, trzy karty z ikonami, zmyślone statystyki, rysunki i obrazki zrobione przez AI zamiast zdjęć, "quiet", "real", zdania z dwóch słów). Użyj zawsze, gdy budujesz lub poprawiasz UI, stronę, landing, dashboard, komponent albo copy na stronę, gdy użytkownik prosi o "unslop", "de-slop", "żeby nie wyglądało jak AI", "anty ai", "po ludzku", o review designu lub tekstu pod kątem AI-owości, albo gdy wkleja zrzut, HTML/CSS/React lub tekst do oceny. Działa po polsku i po angielsku.
 ---
 
 # Anty AI slop
@@ -8,6 +8,24 @@ description: Usuwa "AI slop" z designu i tekstu, czyli zestaw tików, po któryc
 Źródła: @maxaieveryday („20 Signs a Design Is AI Slop”), @niki.aroca (przeróbka AI-owego dashboardu), @charles.unemployed (techniki interakcji, ekran z kodem SMS, środek optyczny ikon, zasady ruchu i typografii dla agenta, „20 Tips to Unslop AI Designs”, „20 Ways to Make Beautiful AI Animations” i „20 Design Words You Should Know”), @murphmaxxing (przeróbka strony głównej), @ugoki.ai (krzywe ruchu), @shiv.remastered (krzywe dla części strony, powiadomienia), @theglidestudio (powrót), @uxy.app (okno potwierdzenia, ustawienia), @ariakitjs (odstępy w przycisku, ikona „play”), @theecommguy (formularze, sklep), @luiginunesbiz (formularze, okno „Are you sure?”), @bendoescareer („5 App Design Rules”), @nuhushaik (ekran logowania), @memorisely (obrazki w listach), @motion_ui_interface („Six more laws”), @mutazdotdev (klawiatura), @jordan_kodes (błędy serwera, jednorazowe adresy), @tunestechtips (próba logo), @julianxuofficial („18 things to give to Claude to UNSLOP your website”), @arshan.adili (testy wyszukiwarki, próba na wielu telefonach), @webin20sec (cyfry tabelaryczne), @millee.md („20 ways to unslop your AI website designs” i „20 reasons why your app looks vibecoded”), @tamimalarafat (wyrównanie menu) oraz skill [unslop](https://github.com/heydamir/unslop) Damira Sokolovsky'ego (@heydamir), CC BY 4.0. Sekcje „Kierunek” i „Ile zmieniać” to skrócona adaptacja tego ostatniego; zachowaj tę informację w kopiach.
 
 Najważniejsza zasada z pierwszej rolki: **żaden z tych elementów nie jest zły sam w sobie, to ich nagromadzenie krzyczy AI.** Nie chodzi więc o zakaz każdej strzałki czy każdego serifa. Chodzi o to, żeby żaden element nie trafiał na stronę z domysłu. Każdy ma mieć powód wynikający z produktu, marki albo treści. Jeśli powodem jest tylko „tak się teraz robi”, to jest slop.
+
+## Obrazy: tylko prawdziwe zdjęcia
+
+To twardy zakaz. Nie znosi go kierunek, „znak własny” ani brak zdjęć pod ręką.
+
+**Pod żadnym pozorem nie rób z własnej inicjatywy rysunków ani obrazków.** Dotyczy to ilustracji w SVG, CSS i canvas, scenek, postaci, budynków, maskotek, rysunkowych map, wzorów z emoji oraz obrazów z generatora, także jako tła. Takie grafiki od razu wyglądają jak AI slop. Wyjątek jest jeden: użytkownik sam o nie poprosił. Prośba o „ładną stronę” albo „coś z obrazkami” to nie prośba o rysunek, tylko o zdjęcia.
+
+Używaj wyłącznie zdjęć, które ktoś zrobił aparatem:
+
+1. **Skąd**: najpierw zdjęcia użytkownika, potem zbiory z podanym autorem i licencją (Wikimedia Commons, Openverse, Flickr, Library of Congress, Unsplash, Pexels), potem materiały prasowe, jeśli ich warunki na to pozwalają. Zdjęcie znalezione w wyszukiwarce, bez licencji, odpada.
+2. **Czy to nie AI**: otwórz stronę zdjęcia i sprawdź autora, datę, opis i kategorie. Data sprzed 2022 roku praktycznie wyklucza generator. Zdjęcie bez autora albo z dopiskiem „AI-generated” odpada. Potem obejrzyj plik: dłonie, napisy, odbicia.
+3. **Czy pokazuje to, o czym mówi tekst**: ten budynek, ten produkt, to miasto. Podpis mówi, co widać i z którego roku. Nie podpisuj podobnego miejsca jako właściwego.
+4. **Autor i licencja** przy zdjęciu albo na dole strony, z linkiem do źródła. Przy CC BY i CC BY-SA to obowiązek; zaznacz też, że zdjęcie przycięto.
+5. **Technicznie**: `alt` z opisem, `width` i `height`, plik zmniejszony do rozmiaru, w jakim się wyświetla.
+
+**Nie ma pasującego zdjęcia albo sieć blokuje źródło?** Powiedz o tym i poproś o dostęp lub o zdjęcia. Jeśli się nie da, zostaw sam tekst albo podpisane puste miejsce, np. `[zdjęcie: wejście do lokalu]`. Nigdy nie zastępuj zdjęcia rysunkiem.
+
+Zakaz nie obejmuje logo użytkownika, zrzutów z jego produktu, wykresów z prawdziwych danych ani zwykłych ikon przycisków z gotowego zestawu (lupa, koszyk, zamknij).
 
 ## Kiedy co robić
 
@@ -59,7 +77,7 @@ Nazwy oryginalne (po angielsku), żeby łatwo było je skojarzyć z rolką. Przy
 - **Fiolet** (z rolki o dashboardzie): fioletowy gradient jako domyślny kolor „AI”. Jeden kolor akcentu z marki; gradient najwyżej jako drobna zmiana tonu w obrębie jednego koloru.
 6. **Sparkle icons** ✨ (także na przyciskach, które nie mają nic wspólnego z AI). Usuń. Ikona ma mówić, co robi przycisk.
 10. **Pulsing green dots**: „live”, „NOMINAL” na każdej stronie. Tylko jeśli coś naprawdę jest na żywo i status jest prawdziwy.
-11. **Blurry glows behind the hero**: rozmyte plamy światła bez źródła. Usuń; tło ma być spokojne albo mieć prawdziwy obraz (produkt, zdjęcie).
+11. **Blurry glows behind the hero**: rozmyte plamy światła bez źródła. Usuń; tło ma być spokojne albo mieć prawdziwe zdjęcie.
 13. **Colored left borders**: karta lub cytat z kolorowym paskiem po lewej, czyli „callout” w stylu Claude'a. Zwykły blok, ewentualnie tło.
 20. **Dithering**: ziarniste, ditherowane gradienty i grafiki. Tylko jeśli to świadomy element marki.
 
@@ -92,6 +110,7 @@ Gdy ekran jest już uporządkowany, a ma formularz, stany albo mikrointerakcje, 
 
 ## Kontrola przed oddaniem
 
+- Obrazy: ani jednego własnego rysunku i ani jednego obrazu z AI, o które użytkownik nie prosił. Każde zdjęcie ma autora, źródło i licencję.
 - Przejdź `references/szlif.md`: hierarchia, spójność, detale i stany (kontrast, promienie, łamanie nagłówków, cyfry tabelaryczne, ładowanie), domyślne ustawienia szablonu, wyrównanie menu, okno potwierdzenia, odstępy w przycisku, typografia i drobiazgi w CSS.
 - Jeśli coś się rusza, sprawdź to z `references/ruch.md`: krzywe, czasy, kierunek, reakcja na dotyk.
 - Policz tiki z listy 1–20 (i fiolet). Przy 3 lub więcej popraw, zanim oddasz.

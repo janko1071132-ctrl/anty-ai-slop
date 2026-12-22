@@ -113,7 +113,7 @@ Z posta @charles.unemployed. Zastrzeżenia są dopisane.
 - **Zdjęcie produktu na białym tle**: `mix-blend-mode: multiply` ukrywa biel, ale tylko na jasnym tle. Na ciemnym potrzebny jest plik z przezroczystością.
 
 ## Zdjęcia
-@julianxuofficial na końcu podmienia grafikę na obrazy z generatora. Tło i nastrój można wygenerować. Zdjęcie sprzedawanego produktu musi pokazywać prawdziwy produkt.
+@julianxuofficial na końcu podmienia grafikę na obrazy z generatora. Tego kroku nie powtarzaj: w tym skillu obrazy to tylko prawdziwe zdjęcia, także w tle (zasady w `SKILL.md`, sekcja „Obrazy”). Zdjęcie sprzedawanego produktu musi pokazywać ten produkt.
 
 ## Już opisane w SKILL.md
 Zbędne plakietki (1), kursywa w nagłówku (3), pokazanie produktu (6), grupowanie odstępem (8), konkretne nagłówki (9, przykład: „Curiosity, meet clarity.” na „Cited answers from papers.”), usunięcie ozdób (13).

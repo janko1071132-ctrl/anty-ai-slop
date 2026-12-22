@@ -36,6 +36,7 @@ LINE_PATTERNS = [
     ("D17 zmyślone liczby", r"\b\d{2}[.,]\d{1,2}\s?%|\b\d+(\.\d+)?\s?[KMB]\+|\b\d{1,3}x\b(?![\w-])", 0, "statystyka: czy ktoś to zmierzył? jeśli nie, usuń"),
     ("D19 fade na scrollu", r"data-aos|whileInView|IntersectionObserver|ScrollTrigger|\bfade-?(in|up)\b|slide-?up|\breveal\b", I, "sekcje wjeżdżające przy scrollu: treść widoczna od razu"),
     ("D20 dithering", r"dither", I, "dithering: tylko jako świadomy element marki"),
+    ("D+ obraz z AI", r"midjourney|dall[-·]?e\b|stable[ -]?diffusion|image\.pollinations|ai[-_ ]generated", I, "obraz z generatora: daj prawdziwe zdjęcie"),
     ("D+ fiolet", r"#(7c3aed|8b5cf6|a855f7|9333ea|6d28d9|a78bfa|c084fc|7e22ce)\b|\b(purple|violet|fuchsia)-[1-9]00\b|from-(purple|violet|indigo)-", I, "fiolet 'AI': jeden akcent z marki"),
     ("D+ baner powitalny", r"Welcome back|Witaj ponownie|👋", I, "baner powitalny: usuń, daj od razu najważniejsze dane i akcje"),
     # --- tekst ---
@@ -80,6 +81,12 @@ def scan(text):
     cards = len(re.findall(r"rounded-(xl|2xl|3xl)|border-radius:\s*(1[2-9]|2\d)px", text))
     if cards >= 8:
         hits.append((0, "D7 wszystko w kartach", f"{cards}x duże zaokrąglenia", "grupuj odstępem i typografią, karta tylko dla osobnych obiektów"))
+    # Własne rysunki: duże SVG wpisane w stronę. Ikony (viewBox do 64) i proste kształty pomijamy.
+    for m in re.finditer(r"<svg\b[^>]*>.*?</svg>", text, re.S | I):
+        box = re.search(r"viewBox=[\"'{]*\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)", m.group(0), I)
+        shapes = len(re.findall(r"<(path|circle|ellipse|rect|polygon|polyline|line)\b", m.group(0), I))
+        if shapes >= 5 and (not box or float(box.group(1)) > 64):
+            hits.append((text.count("\n", 0, m.start()) + 1, "D+ własny rysunek", f"<svg> z {shapes} kształtów", "rysunek zamiast zdjęcia: daj prawdziwe zdjęcie (wykres z danych i logo klienta mogą zostać)"))
     return hits
 
 
