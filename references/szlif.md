@@ -1,6 +1,6 @@
 # Szlif: lista kontrolna wykończenia
 
-Z rolki @charles.unemployed „20 Tips to Unslop AI Designs”. Numery w nawiasach pochodzą z rolki. Przykłady są z filmu, a wartości w CSS i progi kontrastu dopisane. Przejdź tę listę na końcu, gdy tiki są już usunięte.
+Z rolki @charles.unemployed „20 Tips to Unslop AI Designs”. Numery w nawiasach pochodzą z rolki. Przykłady są z filmu, a wartości w CSS i progi kontrastu dopisane. Sekcje „Domyślne ustawienia”, „Wyrównanie menu” i „Drobiazgi w CSS” pochodzą z innych rolek, podanych przy nich. Przejdź tę listę na końcu, gdy tiki są już usunięte.
 
 Autor radzi zacząć od trzech najłatwiejszych: cyfry tabelaryczne (18), stany ładowania (19), jeden kolor akcentu (11).
 
@@ -25,6 +25,36 @@ Autor radzi zacząć od trzech najłatwiejszych: cyfry tabelaryczne (18), stany 
 ## Stany
 - **Dodaj stany ładowania (19).** Pusta tabela wygląda na zepsutą. Pokaż szkielet o układzie docelowych wierszy. Dopilnuj też stanu pustego i błędu.
 - **Animuj to, co daje informację (20).** „Add to cart” zmienia się w „Added” po kliknięciu. Taki ruch potwierdza akcję, w odróżnieniu od sekcji wjeżdżających przy przewijaniu. Czas, krzywe i kierunek ruchu: `ruch.md`.
+
+## Domyślne ustawienia, które zdradzają szablon
+Z rolki @millee.md „20 ways to unslop your AI website designs” (jej numery; reszta powtarza tiki albo punkty powyżej).
+
+- **Krój inny niż Inter (3).** Inter jest domyślnym wyborem modeli. Jeśli marka go nie wymaga, wybierz krój z charakterem, z polskimi znakami. Inter wybrany świadomie zostaje.
+- **Jeden przycisk w hero zamiast dwóch (6).** Zamiast pary „Zacznij” i „Dowiedz się więcej” daj jedną akcję, a obok pokaż produkt.
+- **Bez świecących cieni (9) i matowego szkła (12).** Cień neutralny. Szkło tylko wtedy, gdy coś naprawdę zasłania (patrz `interakcje.md`).
+- **Bez gradientów w tle sekcji (17).** Sekcje oddzielaj płaskim kolorem i odstępem.
+- **Bez paska liczb (14).** „10K+, 99.9%, 24/7” zamień na jedną prawdziwą opinię albo wynik klienta. Jeśli ich nie ma, usuń blok.
+- **Przestyluj domyślny shadcn (18).** Kolory, promienie, krój i stany pod markę. Nietknięty zestaw widać od razu.
+- **Własna ikona karty i metadane (20).** Tytuł „Vite + React + TS” i domyślna ikona to znak niedokończonej strony. Ustaw tytuł, opis, favicon i obrazek do udostępniania.
+
+## Wyrównanie menu
+Z rolki @tamimalarafat. Wyrównuj do tego, co stoi w miejscu, a nie do tła, które pojawia się po najechaniu.
+
+- Menu boczne: tytuł sekcji zaczyna się na lewej krawędzi ikon, nie szarego prostokąta. Zwykle to różnica 8 px.
+- Tabela: nagłówek kolumny równo z tekstem w komórkach. Ustawienia: nagłówek równo z etykietami, nie z krawędzią karty.
+- Test: jedna pionowa linia po lewej krawędzi ikon. Nic nie powinno za nią wystawać.
+
+## Drobiazgi w CSS
+Z posta @charles.unemployed. Zastrzeżenia są dopisane.
+
+- **Obramowania z przezroczystością**: `rgb(0 0 0 / .12)`, a na ciemnym `rgb(255 255 255 / .12)`. Pasują do każdego tła.
+- **Palety w OKLCH**: równa wartość L wygląda równie jasno, czego HSL nie daje.
+- **Gradienty** `linear-gradient(90deg in oklch, …)` nie szarzeją w środku. Przy odległych barwach przechodzą jednak przez dodatkowe kolory; wtedy użyj `in oklab`.
+- **Ikony**: grubość linii dopasuj do grubości tekstu obok.
+- **Karuzela**: miękkie krawędzie przez `mask: linear-gradient(90deg, transparent, black 15% 85%, transparent)`.
+- **Tryb ciemny**: głębię pokazuj jaśniejszą powierzchnią, bo cienia prawie nie widać.
+- **Sekcja na cały ekran**: nie `100vh`, bo na telefonie wychodzi poza widok. Autor podaje `100dvh`, ale ta wartość zmienia się przy przewijaniu i układ może skakać. Dla hero bezpieczniejsze jest `min-height: 100svh`.
+- **Zdjęcie produktu na białym tle**: `mix-blend-mode: multiply` ukrywa biel, ale tylko na jasnym tle. Na ciemnym potrzebny jest plik z przezroczystością.
 
 ## Już opisane w SKILL.md
 Zbędne plakietki (1), kursywa w nagłówku (3), pokazanie produktu (6), grupowanie odstępem (8), konkretne nagłówki (9, przykład: „Curiosity, meet clarity.” na „Cited answers from papers.”), usunięcie ozdób (13).
