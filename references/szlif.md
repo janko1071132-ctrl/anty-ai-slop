@@ -19,8 +19,8 @@ Autor radzi zacząć od trzech najłatwiejszych: cyfry tabelaryczne (18), stany 
 - **Promień wewnętrzny = zewnętrzny − odstęp (14).** Karta 24 px z odstępem 8 px ma w środku element o promieniu 16 px. Gdy wynik jest zerowy lub ujemny, daj 0 albo mały promień z systemu.
 - **Popraw kontrast tekstu (15).** Minimum WCAG AA: 4,5:1 dla zwykłego tekstu, 3:1 dla dużego (od 24 px albo od 18,66 px pogrubionego). Najczęściej zawodzi jasnoszary tekst pomocniczy.
 - **Łam nagłówki świadomie (16).** Jedno słowo w ostatniej linii wygląda na przypadek. `text-wrap: balance` na nagłówkach, potem sprawdź na telefonie.
-- **Wyrównuj okiem, nie pikselami (17).** Trójkąt „play” wyśrodkowany matematycznie wygląda na przesunięty w lewo, więc przesuń go lekko w prawo.
-- **Cyfry tabelaryczne (18).** `font-variant-numeric: tabular-nums` w tabelach, licznikach i kwotach, które się zmieniają. Bez tego liczba skacze na boki.
+- **Wyrównuj okiem, nie pikselami (17).** Trójkąt „play” wyśrodkowany matematycznie wygląda na przesunięty w lewo, więc przesuń go o 1/6 szerokości w prawo: `translate: calc(100% / 6)` (wzór @ariakitjs). `viewBox` ikony musi być przycięty do samego trójkąta.
+- **Cyfry tabelaryczne (18).** `font-variant-numeric: tabular-nums` w tabelach, licznikach i kwotach, które się zmieniają. Bez tego liczba skacze na boki. Krój musi mieć takie cyfry, a gdy zmienia się ich liczba (9 na 10), potrzebne jest też wyrównanie do prawej albo stała szerokość.
 
 ## Stany
 - **Dodaj stany ładowania (19).** Pusta tabela wygląda na zepsutą. Pokaż szkielet o układzie docelowych wierszy. Dopilnuj też stanu pustego i błędu.
@@ -30,7 +30,7 @@ Autor radzi zacząć od trzech najłatwiejszych: cyfry tabelaryczne (18), stany 
 Z rolki @millee.md „20 ways to unslop your AI website designs” (jej numery; reszta powtarza tiki albo punkty powyżej).
 
 - **Krój inny niż Inter (3).** Inter jest domyślnym wyborem modeli. Jeśli marka go nie wymaga, wybierz krój z charakterem, z polskimi znakami. Inter wybrany świadomie zostaje.
-- **Jeden przycisk w hero zamiast dwóch (6).** Zamiast pary „Zacznij” i „Dowiedz się więcej” daj jedną akcję, a obok pokaż produkt.
+- **Jeden przycisk w hero zamiast dwóch (6).** Zamiast pary „Zacznij” i „Dowiedz się więcej” daj jedną akcję, a obok pokaż produkt. @julianxuofficial dopuszcza dwie, ale nigdy trzy.
 - **Bez świecących cieni (9) i matowego szkła (12).** Cień neutralny. Szkło tylko wtedy, gdy coś naprawdę zasłania (patrz `interakcje.md`).
 - **Bez gradientów w tle sekcji (17).** Sekcje oddzielaj płaskim kolorem i odstępem.
 - **Bez paska liczb (14).** „10K+, 99.9%, 24/7” zamień na jedną prawdziwą opinię albo wynik klienta. Jeśli ich nie ma, usuń blok.
@@ -52,6 +52,46 @@ Z rolki @tamimalarafat. Wyrównuj do tego, co stoi w miejscu, a nie do tła, kt�
 - Tabela: nagłówek kolumny równo z tekstem w komórkach. Ustawienia: nagłówek równo z etykietami, nie z krawędzią karty.
 - Test: jedna pionowa linia po lewej krawędzi ikon. Nic nie powinno za nią wystawać.
 
+## Okno potwierdzenia
+Z rolki @uxy.app. Dwa ostatnie punkty są dopisane.
+
+- **Tytuł to konkretne pytanie**: „Anulować przejazd?” zamiast „Czy na pewno?”.
+- **Jedno zdanie o skutku**: „Zapłacisz 5 $ opłaty” zamiast pięciu linii ogólników.
+- **Przyciski mówią, co zrobią**: „Zostaw przejazd” i „Anuluj przejazd”, nigdy „Anuluj” i „OK”. Bez wersalików.
+- **Równy odstęp**: 24 px z każdej strony.
+- **Co wyróżnić**: autor wyróżnia „Anuluj przejazd”. Gdy skutku nie da się cofnąć, użyj koloru ostrzegawczego, a fokus na start daj bezpiecznej opcji.
+- **„Zapisać zmiany?”** potrzebuje dwóch nazwanych wyjść, „Zapisz” i „Odrzuć”. Sam krzyżyk nie mówi, co stanie się ze zmianami.
+
+## Odstępy w przycisku
+Z rolki @ariakitjs. Przy `padding: 8px 16px` boki wyglądają na inne niż góra, bo wiersz ma nad literami własny zapas. Policz go:
+
+```css
+button {
+  --py: .5em;
+  --px: calc(var(--py) + (1lh - 1cap) / 2);
+  padding: var(--py) var(--px);
+  gap: var(--px);
+  display: inline-flex;
+}
+button .icon { height: 1lh; aspect-ratio: 1; margin-inline: calc(var(--py) - var(--px)); }
+```
+
+Odstęp jest wtedy równy z każdej strony liter i ikony, przy każdym rozmiarze tekstu.
+
+## Typografia w CSS
+Z opisu posta @charles.unemployed (zasady typografii dla agenta). Uwagi o polskim tekście i dostępności są dopisane.
+
+- **Zakładki nie skaczą po pogrubieniu**: zarezerwuj szerokość pogrubionego napisu. `.tab { display: inline-grid }`, a napis i ukryta kopia w tym samym polu `grid-area: 1 / 1`: `.tab::after { content: attr(data-text) / ""; font-weight: 700; visibility: hidden }`.
+- **Napis w przycisku dokładnie na środku**: `text-box: trim-both cap alphabetic`. Nie łącz z wyliczanym odstępem z „Odstępy w przycisku”, bo oba usuwają ten sam zapas.
+- **Podkreślenie linku**: `text-underline-offset: .2em`, żeby nie przecinało „g”, „y” ani ogonków.
+- **Indeks górny**: `sup { line-height: 0; position: relative; vertical-align: baseline; top: -.5em }`, żeby nie rozpychał wierszy.
+- **Nagłówek płynny**: `font-size: clamp(2rem, 1rem + 5vw, 4rem)`. Część w `rem` musi zostać, bo dzięki niej działa powiększanie tekstu.
+- **Skróty w tekście**: `font-variant-caps: all-small-caps`, jeśli krój ma kapitaliki.
+- **Cudzysłowy drukarskie**: po polsku „ ”, po angielsku “ ”. Nigdy proste.
+- **Długa nazwa pliku**: skracaj nazwę, a rozszerzenie zostaw widoczne (osobny element z `flex-shrink: 0`).
+- **Wąska kolumna**: `hyphens: auto` i właściwy `lang` na `<html>`, dla polskiej strony `lang="pl"`.
+- **Tytuł karty**: najwyżej dwie linie (`-webkit-line-clamp: 2`). Pełny tytuł musi być na stronie, do której karta prowadzi.
+
 ## Drobiazgi w CSS
 Z posta @charles.unemployed. Zastrzeżenia są dopisane.
 
@@ -63,6 +103,9 @@ Z posta @charles.unemployed. Zastrzeżenia są dopisane.
 - **Tryb ciemny**: głębię pokazuj jaśniejszą powierzchnią, bo cienia prawie nie widać.
 - **Sekcja na cały ekran**: nie `100vh`, bo na telefonie wychodzi poza widok. Autor podaje `100dvh`, ale ta wartość zmienia się przy przewijaniu i układ może skakać. Dla hero bezpieczniejsze jest `min-height: 100svh`.
 - **Zdjęcie produktu na białym tle**: `mix-blend-mode: multiply` ukrywa biel, ale tylko na jasnym tle. Na ciemnym potrzebny jest plik z przezroczystością.
+
+## Zdjęcia
+@julianxuofficial na końcu podmienia grafikę na obrazy z generatora. Tło i nastrój można wygenerować. Zdjęcie sprzedawanego produktu musi pokazywać prawdziwy produkt.
 
 ## Już opisane w SKILL.md
 Zbędne plakietki (1), kursywa w nagłówku (3), pokazanie produktu (6), grupowanie odstępem (8), konkretne nagłówki (9, przykład: „Curiosity, meet clarity.” na „Cited answers from papers.”), usunięcie ozdób (13).

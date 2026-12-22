@@ -5,7 +5,7 @@ description: Usuwa "AI slop" z designu i tekstu, czyli zestaw tików, po któryc
 
 # Anty AI slop
 
-Źródła: @maxaieveryday („20 Signs a Design Is AI Slop”), @niki.aroca (przeróbka AI-owego dashboardu), @charles.unemployed (techniki interakcji, „20 Tips to Unslop AI Designs”, „20 Ways to Make Beautiful AI Animations” i „20 Design Words You Should Know”), @murphmaxxing (przeróbka strony głównej), @ugoki.ai (krzywe ruchu), @shiv.remastered (krzywe dla części strony), @millee.md („20 ways to unslop your AI website designs” i „20 reasons why your app looks vibecoded”), @tamimalarafat (wyrównanie menu) oraz skill [unslop](https://github.com/heydamir/unslop) Damira Sokolovsky'ego (@heydamir), CC BY 4.0. Sekcje „Kierunek” i „Ile zmieniać” to skrócona adaptacja tego ostatniego; zachowaj tę informację w kopiach.
+Źródła: @maxaieveryday („20 Signs a Design Is AI Slop”), @niki.aroca (przeróbka AI-owego dashboardu), @charles.unemployed (techniki interakcji, ekran z kodem SMS, zasady ruchu i typografii dla agenta, „20 Tips to Unslop AI Designs”, „20 Ways to Make Beautiful AI Animations” i „20 Design Words You Should Know”), @murphmaxxing (przeróbka strony głównej), @ugoki.ai (krzywe ruchu), @shiv.remastered (krzywe dla części strony), @theglidestudio (powrót), @uxy.app (okno potwierdzenia), @ariakitjs (odstępy w przycisku, ikona „play”), @theecommguy (formularze), @julianxuofficial („18 things to give to Claude to UNSLOP your website”), @arshan.adili (testy wyszukiwarki), @webin20sec (cyfry tabelaryczne), @millee.md („20 ways to unslop your AI website designs” i „20 reasons why your app looks vibecoded”), @tamimalarafat (wyrównanie menu) oraz skill [unslop](https://github.com/heydamir/unslop) Damira Sokolovsky'ego (@heydamir), CC BY 4.0. Sekcje „Kierunek” i „Ile zmieniać” to skrócona adaptacja tego ostatniego; zachowaj tę informację w kopiach.
 
 Najważniejsza zasada z pierwszej rolki: **żaden z tych elementów nie jest zły sam w sobie, to ich nagromadzenie krzyczy AI.** Nie chodzi więc o zakaz każdej strzałki czy każdego serifa. Chodzi o to, żeby żaden element nie trafiał na stronę z domysłu. Każdy ma mieć powód wynikający z produktu, marki albo treści. Jeśli powodem jest tylko „tak się teraz robi”, to jest slop.
 
@@ -88,11 +88,11 @@ Kolejność ma znaczenie: najpierw porządek, potem charakter.
 
 Powyższa kolejność dotyczy głównie aplikacji i dashboardów. Dla landing page i strony firmowej przeczytaj `references/hero.md`: 18 kroków od szablonu do strony, która mówi, co firma sprzedaje.
 
-Gdy ekran jest już uporządkowany, a ma formularz, stany albo mikrointerakcje, przeczytaj `references/interakcje.md`: osiem technik, które dają charakter bez dekoracji.
+Gdy ekran jest już uporządkowany, a ma formularz, stany albo mikrointerakcje, przeczytaj `references/interakcje.md`: osiem technik, które dają charakter bez dekoracji, formularze, ekran z kodem SMS i 11 prób dla wyszukiwarki.
 
 ## Kontrola przed oddaniem
 
-- Przejdź `references/szlif.md`: hierarchia, spójność, detale i stany (kontrast, promienie, łamanie nagłówków, cyfry tabelaryczne, ładowanie), domyślne ustawienia szablonu, wyrównanie menu i drobiazgi w CSS.
+- Przejdź `references/szlif.md`: hierarchia, spójność, detale i stany (kontrast, promienie, łamanie nagłówków, cyfry tabelaryczne, ładowanie), domyślne ustawienia szablonu, wyrównanie menu, okno potwierdzenia, odstępy w przycisku, typografia i drobiazgi w CSS.
 - Jeśli coś się rusza, sprawdź to z `references/ruch.md`: krzywe, czasy, kierunek, reakcja na dotyk.
 - Policz tiki z listy 1–20 (i fiolet). Przy 3 lub więcej popraw, zanim oddasz.
 - Każdy kolor, krój, animacja i ikona ma powód, który umiesz podać w jednym zdaniu.

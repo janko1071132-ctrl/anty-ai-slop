@@ -16,3 +16,42 @@ Techniki z rolki @charles.unemployed (pokazane na polu hasła), z przełożeniem
 Dwie techniki kłócą się na pierwszy rzut oka: walidacja w miejscu i „karz późno”. Rozróżnienie: informację, która pomaga, pokazuj w trakcie pisania. Zarzut („za krótkie”, „zły format”) pokazuj, gdy użytkownik skończył.
 
 Dostępność: ruch wyłącz przy `prefers-reduced-motion`, dźwięk domyślnie wyłączony, komunikaty błędów powiązane z polem przez `aria-describedby`. Domknięty obrys zamiast etykiety „słabe/silne” wymaga ukrytego tekstu dla czytników ekranu.
+
+## Ekran z kodem SMS
+Z rolki @charles.unemployed „Day 2 of Removing AI Slop”. Uwagi techniczne są dopisane.
+
+- Usuń fioletowy gradient, emoji i zbędne zdania. Zostają „Wpisz kod” i numer, na który poszedł.
+- Cyfry w dwóch grupach po trzy. Po ostatniej kod wysyła się sam, bez przycisku.
+- Każdy stan ma wygląd i słowo: „Sprawdzam”, „Zły kod”, „Potwierdzono”.
+- Zostaw „Wyślij ponownie”. W ostatniej wersji z filmu tego brakuje, a bez tego użytkownik bez SMS-a utknie.
+- Jedno prawdziwe pole z `autocomplete="one-time-code"` i `inputmode="numeric"`, żeby telefon podpowiedział kod i dało się go wkleić w całości.
+- Opalizujące tło z filmu traktuj jak tik 11: tylko gdy pasuje do marki.
+
+## Formularze i kolejne kroki
+Z rolki @theecommguy „10 Design tips for better UI/UX” (jego numery). Uwagi techniczne są dopisane.
+
+- **Główny przycisk zawsze w tym samym miejscu (1)** w każdym kroku.
+- **Etykieta nad polem (2).** Podpowiedź w środku znika po wpisaniu pierwszej litery. `<label for>` łączy etykietę z polem.
+- **Błąd mówi, jak go naprawić (3)**: „Wpisz pełny adres, np. ania@example.com” zamiast „Nieprawidłowe dane”.
+- **Powrót do listy w to samo miejsce (4).** Przeglądarka robi to sama. Psuje to dopiero lista doładowywana skryptem, więc wtedy zapamiętaj pozycję.
+- **Postęp w kilku krokach (5)**: „Krok 2 z 3” i pasek.
+- **Wybrana opcja widoczna od razu (6)**: grubszy obrys i znak wyboru, nie sam odcień tła.
+- **Usuwanie z dala od zapisywania (7)**: „Usuń” po lewej, bez tła, „Zapisz” po prawej.
+- **Nieaktywny przycisk z wyjaśnieniem (9)**: „Zaakceptuj regulamin, aby przejść dalej”. Często lepiej zostawić go aktywnym i po kliknięciu wskazać, czego brakuje.
+
+## Wyszukiwarka: 11 prób, zanim oddasz
+Z rolki @arshan.adili „How users break your app's SEARCH”. Kolumna z oczekiwanym wynikiem jest dopisana.
+
+| Wpisz lub zrób | Co powinno się stać |
+|---|---|
+| Literówkę | Wyniki dla najbliższego słowa albo „Czy chodziło o…” |
+| Emoji | „Brak wyników”, nigdy błąd 500 |
+| Nic i Enter | Podpowiedzi albo pierwsza strona wyników, nie cała baza naraz |
+| Cały wklejony akapit | Limit długości z komunikatem, nie błąd 414 |
+| Nazwę w innym języku lub alfabecie | Ten sam wynik, jeśli produkt działa w tych językach |
+| Spację na końcu | To samo co bez spacji |
+| Słowo bez znaków („lodz”, „cafe”) | Łódź i Café są w wynikach |
+| Coś, czego nie ma | Komunikat, podpowiedź i droga powrotu, nie pusty ekran |
+| Szukanie, zanim strona się wczyta | Wyniki pojawiają się po wczytaniu, bez zawieszonego „0” |
+| Kliknięcie wyniku w trakcie pisania | Lista nie przeskakuje pod palcem |
+| Wstecz | Zapytanie i filtry zostają, najprościej w adresie strony |
