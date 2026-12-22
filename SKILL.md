@@ -5,7 +5,7 @@ description: Usuwa "AI slop" z designu i tekstu, czyli zestaw tików, po któryc
 
 # Anty AI slop
 
-Źródła: @maxaieveryday („20 Signs a Design Is AI Slop”), @niki.aroca (przeróbka AI-owego dashboardu), @charles.unemployed (techniki interakcji i „20 Tips to Unslop AI Designs” i „20 Ways to Make Beautiful AI Animations”), @murphmaxxing (przeróbka strony głównej), @ugoki.ai (krzywe ruchu), @millee.md („20 ways to unslop your AI website designs”), @tamimalarafat (wyrównanie menu) oraz skill [unslop](https://github.com/heydamir/unslop) Damira Sokolovsky'ego (@heydamir), CC BY 4.0. Sekcje „Kierunek” i „Ile zmieniać” to skrócona adaptacja tego ostatniego; zachowaj tę informację w kopiach.
+Źródła: @maxaieveryday („20 Signs a Design Is AI Slop”), @niki.aroca (przeróbka AI-owego dashboardu), @charles.unemployed (techniki interakcji, „20 Tips to Unslop AI Designs”, „20 Ways to Make Beautiful AI Animations” i „20 Design Words You Should Know”), @murphmaxxing (przeróbka strony głównej), @ugoki.ai (krzywe ruchu), @shiv.remastered (krzywe dla części strony), @millee.md („20 ways to unslop your AI website designs” i „20 reasons why your app looks vibecoded”), @tamimalarafat (wyrównanie menu) oraz skill [unslop](https://github.com/heydamir/unslop) Damira Sokolovsky'ego (@heydamir), CC BY 4.0. Sekcje „Kierunek” i „Ile zmieniać” to skrócona adaptacja tego ostatniego; zachowaj tę informację w kopiach.
 
 Najważniejsza zasada z pierwszej rolki: **żaden z tych elementów nie jest zły sam w sobie, to ich nagromadzenie krzyczy AI.** Nie chodzi więc o zakaz każdej strzałki czy każdego serifa. Chodzi o to, żeby żaden element nie trafiał na stronę z domysłu. Każdy ma mieć powód wynikający z produktu, marki albo treści. Jeśli powodem jest tylko „tak się teraz robi”, to jest slop.
 
@@ -15,6 +15,7 @@ Najważniejsza zasada z pierwszej rolki: **żaden z tych elementów nie jest zł
 - **Poprawiasz istniejący design** (kod, zrzut, opis): zrób audyt (lista tików z cytatem lub miejscem), potem przeróbkę według sekcji „Jak od-slopić”.
 - **Review / „czy to wygląda jak AI?”**: wypisz znalezione tiki z numerami z listy, policz je i daj werdykt: 0–2 to OK, 3–5 to „pachnie AI”, 6+ to slop. Każdy tik z jedną konkretną poprawką.
 - **Sam tekst** (post, mail, opis bez UI): przeczytaj `references/tekst.md` i `references/wzorce.md`.
+- **Potoczna uwaga do wyglądu** („coś skacze”, „jest krzywo”, „zrób, żeby to siadło”): znajdź objaw w `references/slownik.md` i popraw tylko jego.
 
 Jeśli masz powłokę, uruchom skaner na plikach: `python3 scripts/scan.py plik.html` (działa też na .css, .jsx, .tsx, .vue, .md, .txt oraz na `-` ze stdin). Łapie wzorce w kodzie i w copy, wypisuje numery linii i sumę. To sito, a nie wyrocznia: nie widzi rytmu ani hierarchii, więc i tak oceń wynik oczami.
 

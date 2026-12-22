@@ -37,6 +37,14 @@ Z rolki @millee.md „20 ways to unslop your AI website designs” (jej numery; 
 - **Przestyluj domyślny shadcn (18).** Kolory, promienie, krój i stany pod markę. Nietknięty zestaw widać od razu.
 - **Własna ikona karty i metadane (20).** Tytuł „Vite + React + TS” i domyślna ikona to znak niedokończonej strony. Ustaw tytuł, opis, favicon i obrazek do udostępniania.
 
+Z drugiej rolki @millee.md „20 reasons why your app looks vibecoded” (jej numery; pozostałe punkty już są w tym skillu).
+
+- **Bez gradientu w literach nagłówka (2).** Jeden kolor. Wyróżnij treścią albo rozmiarem.
+- **Ikony Lucide wszędzie (10).** To domyślny zestaw modeli. Zostaw ikony tam, gdzie pomagają coś znaleźć, a rodzinę wybierz pod krój i markę.
+- **Bez światła podążającego za kursorem (13).** Nic nie mówi, a na telefonie go nie ma.
+- **Przycisk nie blednie po najechaniu (14).** Zmień odcień tła zamiast `opacity`, bo przezroczystość osłabia też kontrast napisu.
+- **Space Grotesk z Instrument Serif (19).** Nowa domyślna para modeli. Zamiana Intera na nią to ten sam szablon.
+
 ## Wyrównanie menu
 Z rolki @tamimalarafat. Wyrównuj do tego, co stoi w miejscu, a nie do tła, które pojawia się po najechaniu.
 

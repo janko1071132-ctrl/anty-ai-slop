@@ -27,6 +27,8 @@ LINE_PATTERNS = [
     ("D10 pulsująca kropka", r"animate-(ping|pulse)|@keyframes\s+pulse", I, "pulsująca kropka 'live': tylko gdy status jest prawdziwy"),
     ("D11 poświata", r"blur-(2xl|3xl|\[\d{2,}px\])|filter:\s*blur\(\s*\d{2,}px|radial-gradient", I, "rozmyta poświata bez źródła: usuń"),
     ("D12 Instrument Serif", r"Instrument[ _+-]?Serif", I, "domyślny serif AI: wybierz krój świadomie"),
+    ("D+ Space Grotesk", r"Space[ _+-]?Grotesk", I, "domyślny krój modeli: wybierz świadomie"),
+    ("D+ gradient w literach", r"bg-clip-text|background-clip:\s*text", I, "gradient w napisie: jeden kolor"),
     ("D13 kolorowa lewa ramka", r"border-l-(2|4|8|\[)|border-left:\s*\d+px\s+solid", I, "callout z kolorowym paskiem: zwykły blok"),
     ("D14 trzy karty", r"grid-cols-3|repeat\(\s*3\s*,", I, "trzy karty w rzędzie? pokaż produkt zamiast ogólników"),
     ("D15 pigułka nad H1", r">\s*(New|Nowość|v\d+(\.\d+)+|AI[- ]powered|Beta)\s*<", I, "pigułka 'New/v2.4' nad nagłówkiem: tylko przy prawdziwym ogłoszeniu"),
