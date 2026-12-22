@@ -111,7 +111,7 @@ Gdy ekran jest już uporządkowany, a ma formularz, stany albo mikrointerakcje, 
 ## Kontrola przed oddaniem
 
 - Obrazy: ani jednego własnego rysunku i ani jednego obrazu z AI, o które użytkownik nie prosił. Każde zdjęcie ma autora, źródło i licencję.
-- Przejdź `references/szlif.md`: hierarchia, spójność, detale i stany (kontrast, promienie, łamanie nagłówków, cyfry tabelaryczne, ładowanie), domyślne ustawienia szablonu, wyrównanie menu, okno potwierdzenia, odstępy w przycisku, typografia i drobiazgi w CSS.
+- Przejdź `references/szlif.md`: hierarchia, spójność, detale i stany (kontrast, promienie, łamanie nagłówków, duży tekst równo z małym, cyfry tabelaryczne, ładowanie), domyślne ustawienia szablonu, wyrównanie menu, okno potwierdzenia, odstępy w przycisku, typografia i drobiazgi w CSS.
 - Jeśli coś się rusza, sprawdź to z `references/ruch.md`: krzywe, czasy, kierunek, reakcja na dotyk.
 - Policz tiki z listy 1–20 (i fiolet). Przy 3 lub więcej popraw, zanim oddasz.
 - Każdy kolor, krój, animacja i ikona ma powód, który umiesz podać w jednym zdaniu.
