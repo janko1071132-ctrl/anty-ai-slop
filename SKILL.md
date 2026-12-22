@@ -5,7 +5,7 @@ description: Usuwa "AI slop" z designu i tekstu, czyli zestaw tików, po któryc
 
 # Anty AI slop
 
-Źródła: @maxaieveryday („20 Signs a Design Is AI Slop”), @niki.aroca (przeróbka AI-owego dashboardu), @charles.unemployed (techniki interakcji), @murphmaxxing (przeróbka strony głównej) oraz skill [unslop](https://github.com/heydamir/unslop) Damira Sokolovsky'ego (@heydamir), CC BY 4.0. Sekcje „Kierunek” i „Ile zmieniać” to skrócona adaptacja tego ostatniego; zachowaj tę informację w kopiach.
+Źródła: @maxaieveryday („20 Signs a Design Is AI Slop”), @niki.aroca (przeróbka AI-owego dashboardu), @charles.unemployed (techniki interakcji i „20 Tips to Unslop AI Designs”), @murphmaxxing (przeróbka strony głównej) oraz skill [unslop](https://github.com/heydamir/unslop) Damira Sokolovsky'ego (@heydamir), CC BY 4.0. Sekcje „Kierunek” i „Ile zmieniać” to skrócona adaptacja tego ostatniego; zachowaj tę informację w kopiach.
 
 Najważniejsza zasada z pierwszej rolki: **żaden z tych elementów nie jest zły sam w sobie, to ich nagromadzenie krzyczy AI.** Nie chodzi więc o zakaz każdej strzałki czy każdego serifa. Chodzi o to, żeby żaden element nie trafiał na stronę z domysłu. Każdy ma mieć powód wynikający z produktu, marki albo treści. Jeśli powodem jest tylko „tak się teraz robi”, to jest slop.
 
@@ -91,6 +91,7 @@ Gdy ekran jest już uporządkowany, a ma formularz, stany albo mikrointerakcje, 
 
 ## Kontrola przed oddaniem
 
+- Przejdź `references/szlif.md`: hierarchia, spójność, detale i stany (kontrast, promienie, łamanie nagłówków, cyfry tabelaryczne, ładowanie).
 - Policz tiki z listy 1–20 (i fiolet). Przy 3 lub więcej popraw, zanim oddasz.
 - Każdy kolor, krój, animacja i ikona ma powód, który umiesz podać w jednym zdaniu.
 - Test zamiany: gdyby podmienić nazwę produktu, czy nagłówek i ekran pasowałyby do konkurencji? Jeśli tak, wróć do kierunku.
