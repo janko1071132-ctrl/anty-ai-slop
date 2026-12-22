@@ -26,5 +26,20 @@ Autor radzi zacząć od trzech najłatwiejszych: cyfry tabelaryczne (18), stany 
 - **Dodaj stany ładowania (19).** Pusta tabela wygląda na zepsutą. Pokaż szkielet o układzie docelowych wierszy. Dopilnuj też stanu pustego i błędu.
 - **Animuj to, co daje informację (20).** „Add to cart” zmienia się w „Added” po kliknięciu. Taki ruch potwierdza akcję, w odróżnieniu od sekcji wjeżdżających przy przewijaniu. Uwzględnij `prefers-reduced-motion`.
 
+## Ruch
+Z rolki @ugoki.ai. Stała prędkość wygląda jak robot: ruch rusza i zatrzymuje się nagle. Krzywe CSS są dopisane.
+
+| Kiedy | Krzywa | Wrażenie | CSS |
+|---|---|---|---|
+| Element wchodzi | ease out | szybki start, łagodne hamowanie | `cubic-bezier(.16, 1, .3, 1)` |
+| Element wychodzi | ease in | powolny start, potem przyspiesza | `cubic-bezier(.7, 0, .84, 0)` |
+| Kontrolki (przycisk, przełącznik) | sprężyna | lekko przekracza cel i wraca | `cubic-bezier(.34, 1.4, .64, 1)` |
+
+Autor mówi „nic liniowego”. Wyjątek: ruch ciągły, czyli kręcący się wskaźnik ładowania i pasek postępu, zostaje `linear`.
+
+Gotowe polecenie z rolki: „Entrances: ease out. Exits: ease in. Interface: spring, slight overshoot. Nothing linear.”
+
+Krzywa poprawia animację, która ma powód. Nie jest powodem, żeby dodać nową (tik 19).
+
 ## Już opisane w SKILL.md
 Zbędne plakietki (1), kursywa w nagłówku (3), pokazanie produktu (6), grupowanie odstępem (8), konkretne nagłówki (9, przykład: „Curiosity, meet clarity.” na „Cited answers from papers.”), usunięcie ozdób (13).
