@@ -57,7 +57,6 @@ Z rolki @bendoescareer „5 App Design Rules”. Porcjowanie i walidacja są wy�
 
 - **Rozpoznawanie zamiast pamięci**: pokaż najczęstsze opcje na wierzchu, np. rząd reakcji pod wiadomością, zamiast kazać wpisywać `:sweat`. Skrót klawiszowy pokaż obok nazwy polecenia w menu.
 - **Ślepota na zmiany**: gdy coś zmienia się daleko od kliknięcia, pokaż to ruchem, np. miniatura leci do koszyka. Zmieniona liczba na pulpicie: krótkie podświetlenie. Ruch nie może blokować następnego kliknięcia, a czytnik ekranu dostaje tę samą informację przez `aria-live="polite"`.
-
 - **Obrazek w wierszu listy (@memorisely)**: oko zjeżdża jedną kolumną i od razu widzi różnice. Bez obrazków musi czytać każdy wiersz w lewo i w prawo. Obrazki muszą się różnić tym, co ważne przy wyborze (listek przy aucie elektrycznym, pies przy przejeździe ze zwierzęciem). Ta sama ikona w każdym wierszu nic nie daje.
 
 Z rolki @motion_ui_interface „Six more laws”. Zastrzeżenia są dopisane.
@@ -68,6 +67,17 @@ Z rolki @motion_ui_interface „Six more laws”. Zastrzeżenia są dopisane.
 - **Wypełnij za użytkownika to, co już wiesz**, np. ulicę i miasto po kodzie pocztowym. Zostaw możliwość poprawki.
 - **Kroki połącz linią**, żeby było widać jedną drogę i kolejność.
 - **Mniej opcji na start.** Liczby z filmu (3% i 30% kupujących) pochodzą z jednego badania o dżemach z 2000 roku, a późniejsze dawały różne wyniki. Nie obiecuj takiego wzrostu.
+
+## Sklep i koszyk
+Z drugiej rolki @theecommguy „10 design tips for better UX and UI”. Pominięte są punkty opisane gdzie indziej. Zastrzeżenia są dopisane.
+
+- **Cena i przycisk zakupu zostają na ekranie** przy przewijaniu: `position: sticky; bottom: 0`. Pasek nie może zasłaniać treści.
+- **Pełna kwota już w koszyku**, z dostawą i podatkiem, także na przycisku: „Do kasy, 75,70 zł”. Gdy adres nie jest znany, napisz „dostawa od…”.
+- **Podgląd na żywo**: grawer i kolor widać na produkcie w trakcie pisania, bez „Zapisz i zobacz”.
+- **Podpisy pod ikonami** w dolnym pasku.
+- **Adres wypełnia przeglądarka**: `autocomplete="street-address"`, `address-level2` (miasto), `postal-code`.
+- **Rozsądne wartości na start**: kraj i ilość 1. Autor zaznacza z góry także abonament miesięczny. Nie rób tego: droższą lub cykliczną opcję wybiera kupujący.
+- **Ostatnio oglądane** na stronie sklepu, zapisane tylko na tym urządzeniu, z możliwością wyczyszczenia.
 
 ## Ekran startowy aplikacji
 Z rolki „10 steps to UNSLOP your app” (autora nie udało się odczytać). Uwagi o czytelności i o animacji są dopisane.
