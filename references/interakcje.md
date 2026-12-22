@@ -27,17 +27,93 @@ Z rolki @charles.unemployed „Day 2 of Removing AI Slop”. Uwagi techniczne s�
 - Jedno prawdziwe pole z `autocomplete="one-time-code"` i `inputmode="numeric"`, żeby telefon podpowiedział kod i dało się go wkleić w całości.
 - Opalizujące tło z filmu traktuj jak tik 11: tylko gdy pasuje do marki.
 
+## Ekran logowania
+Z rolki @nuhushaik „The sign-in page AI gives you”. Zastrzeżenia są dopisane.
+
+- Usuń zakładki „Zaloguj / Załóż konto”, „Witaj ponownie! 👋” i zdanie pod spodem. Zostaje logo.
+- Apple i Google na górze jako pełne przyciski z napisem, nie same ikony. „Kontynuuj przez e-mail” to trzeci przycisk, a pole otwiera się po kliknięciu.
+- Wyjątek: gdy większość ludzi loguje się hasłem, np. w aplikacji firmowej, pole e-mail zostaje na wierzchu, żeby menedżer haseł je wypełnił.
+- Przyciski na dole ekranu, w zasięgu kciuka. Tło to prawdziwa grafika marki, nie fioletowy gradient.
+- Polityka prywatności i regulamin pod przyciskami, w czytelnym kontraście. W filmie są prawie niewidoczne.
+- „Ostatnio używane” przy metodzie, którą ktoś wybrał poprzednio. Zapisz ją tylko na tym urządzeniu.
+- **Jednorazowe adresy e-mail (@jordan_kodes)**: gdy konto daje darmowy limit, który kosztuje, potwierdź adres kodem lub linkiem i zablokuj skrzynki na 10 minut. Sprawdzaj to na serwerze.
+
 ## Formularze i kolejne kroki
 Z rolki @theecommguy „10 Design tips for better UI/UX” (jego numery). Uwagi techniczne są dopisane.
 
 - **Główny przycisk zawsze w tym samym miejscu (1)** w każdym kroku.
 - **Etykieta nad polem (2).** Podpowiedź w środku znika po wpisaniu pierwszej litery. `<label for>` łączy etykietę z polem.
-- **Błąd mówi, jak go naprawić (3)**: „Wpisz pełny adres, np. ania@example.com” zamiast „Nieprawidłowe dane”.
+- **Błąd mówi, jak go naprawić (3)**: „Wpisz pełny adres, np. ania@example.com” zamiast „Nieprawidłowe dane”. Surowy błąd serwera, np. „Translation Server Error (404)”, zamień na „Nie udało się przetłumaczyć. Spróbuj ponownie”, zostaw wpisany tekst i zapisz szczegóły w logach (przykład z rolki @jordan_kodes).
 - **Powrót do listy w to samo miejsce (4).** Przeglądarka robi to sama. Psuje to dopiero lista doładowywana skryptem, więc wtedy zapamiętaj pozycję.
 - **Postęp w kilku krokach (5)**: „Krok 2 z 3” i pasek.
 - **Wybrana opcja widoczna od razu (6)**: grubszy obrys i znak wyboru, nie sam odcień tła.
 - **Usuwanie z dala od zapisywania (7)**: „Usuń” po lewej, bez tła, „Zapisz” po prawej.
 - **Nieaktywny przycisk z wyjaśnieniem (9)**: „Zaakceptuj regulamin, aby przejść dalej”. Często lepiej zostawić go aktywnym i po kliknięciu wskazać, czego brakuje.
+- **Wymagania hasła od razu pod polem**, zanim ktoś zacznie pisać, i odhaczane na bieżąco (@luiginunesbiz).
+- **Napis na przycisku mówi, co się stanie**: „Załóż konto” zamiast „Wyślij” (@luiginunesbiz).
+
+## Żeby nic nie umknęło
+Z rolki @bendoescareer „5 App Design Rules”. Porcjowanie i walidacja są wyżej, stopniowe odsłanianie w `slownik.md`.
+
+- **Rozpoznawanie zamiast pamięci**: pokaż najczęstsze opcje na wierzchu, np. rząd reakcji pod wiadomością, zamiast kazać wpisywać `:sweat`. Skrót klawiszowy pokaż obok nazwy polecenia w menu.
+- **Ślepota na zmiany**: gdy coś zmienia się daleko od kliknięcia, pokaż to ruchem, np. miniatura leci do koszyka. Zmieniona liczba na pulpicie: krótkie podświetlenie. Ruch nie może blokować następnego kliknięcia, a czytnik ekranu dostaje tę samą informację przez `aria-live="polite"`.
+
+- **Obrazek w wierszu listy (@memorisely)**: oko zjeżdża jedną kolumną i od razu widzi różnice. Bez obrazków musi czytać każdy wiersz w lewo i w prawo. Obrazki muszą się różnić tym, co ważne przy wyborze (listek przy aucie elektrycznym, pies przy przejeździe ze zwierzęciem). Ta sama ikona w każdym wierszu nic nie daje.
+
+Z rolki @motion_ui_interface „Six more laws”. Zastrzeżenia są dopisane.
+
+- **Ucięta karta mówi „przewiń”**: w poziomym rzędzie pokaż kawałek następnej, w filmie ok. 1/3.
+- **Przyciemnij tło za oknem**, w filmie o 70%.
+- **Ważna informacja nie może wyglądać jak reklama.** „Karta wygasa w piątek” jako zwykły wiersz między treścią, nie kolorowy baner na górze.
+- **Wypełnij za użytkownika to, co już wiesz**, np. ulicę i miasto po kodzie pocztowym. Zostaw możliwość poprawki.
+- **Kroki połącz linią**, żeby było widać jedną drogę i kolejność.
+- **Mniej opcji na start.** Liczby z filmu (3% i 30% kupujących) pochodzą z jednego badania o dżemach z 2000 roku, a późniejsze dawały różne wyniki. Nie obiecuj takiego wzrostu.
+
+## Ekran startowy aplikacji
+Z rolki „10 steps to UNSLOP your app” (autora nie udało się odczytać). Uwagi o czytelności i o animacji są dopisane.
+
+- **Najlepsze zdjęcie na cały ekran** zamiast małej karty na gradiencie. Sprawdź kontrast tekstu na najjaśniejszym miejscu zdjęcia.
+- **Rozsuń treść**: tytuł u góry, przycisk na dole, pod kciukiem. Środek zostaje dla zdjęcia.
+- **Prosty dolny pasek**: ikony w jednym kolorze, bez wystającego „+” i bez zbędnych czerwonych liczników. Podpisy zostaw, jeśli ikona nie jest oczywista.
+- **3 rozmiary tekstu, najwyżej 4.** W przykładzie było 7.
+- **Krótkie uruchamianie**: bez ekranu „Przygotowujemy Twoje doświadczenie…”. W filmie 0,4 s zamiast 2,5 s. Tekst może pojawić się łagodnie, ale nie opóźnia przycisku.
+- Wybór tła przez użytkownika dodaj tylko wtedy, gdy pasuje do produktu.
+
+## Klawiatura na telefonie
+Z rolki @mutazdotdev. Część o stronach WWW jest dopisana.
+
+- Klawiatura nie może zasłonić pola, w którym ktoś pisze, ani przycisku wysyłania. Treść jedzie w górę razem z nią.
+- React Native i Expo: autor poleca `react-native-keyboard-controller`. Najpierw sprawdź, czy wystarczy wbudowany `KeyboardAvoidingView`.
+- Strona WWW: `interactive-widget=resizes-content` w znaczniku viewport. Safari na iPhonie może to pominąć, więc sprawdź przyklejony dolny pasek na prawdziwym telefonie.
+
+## Krótkie powiadomienia (toast)
+Z rolki @shiv.remastered. Dwa ostatnie punkty są dopisane.
+
+- Najechanie zatrzymuje odliczanie. Tak samo fokus z klawiatury.
+- Dłuższy tekst zostaje dłużej na ekranie.
+- Kilka naraz: jeden stos, który rozkłada się po najechaniu.
+- To samo trzy razy: jedno powiadomienie z licznikiem „×3”.
+- Błąd zostaje, dopóki użytkownik go nie zamknie.
+- Na telefonie nie ma najechania: stos rozkłada dotknięcie, a zamyka przesunięcie lub krzyżyk.
+- Ważnej rzeczy, np. odrzuconej płatności, nie pokazuj tylko tak. Powtórz ją przy miejscu, którego dotyczy.
+
+## Ekran ustawień
+Z rolki @uxy.app. Odpowiedź o „Wyloguj” jest dopisana.
+
+- **Grupy z tytułami**: konto, preferencje, pomoc. Dziewięć wierszy w jednej liście trudno przejrzeć.
+- **Wartość w wierszu**: „Język: polski”, żeby nikt nie otwierał ekranu tylko po to, by sprawdzić.
+- **Strzałka znaczy „otwiera ekran”.** „Wyloguj” to akcja, więc bez strzałki.
+- **„Usuń konto” na samym dole, na czerwono i bez strzałki.** Po kliknięciu potwierdzenie, patrz `szlif.md`.
+
+## Próba na wielu telefonach
+Pomysł z rolki @arshan.adili o narzędziu `mobile-agent-testers`. Samego narzędzia nie sprawdzano, a listę ustawień dopisano. Otwórz każdy ważny ekran w tych układach i zrób zrzut:
+
+- mały telefon (320 i 375 px), duży telefon, tablet pionowo i poziomo,
+- tekst powiększony do 200%,
+- długi język (niemiecki, szwedzki) i pismo od prawej (`dir="rtl"`), jeśli produkt ma takie wersje,
+- tryb ciemny i otwarta klawiatura ekranowa.
+
+W każdym układzie wykonaj główne zadanie do końca, np. wyślij wiadomość. Zgłoszenie: urządzenie, ustawienie, co się nie udało, zrzut. W filmie na małym telefonie z największym tekstem przycisk wysyłania wyszedł poza ekran.
 
 ## Wyszukiwarka: 11 prób, zanim oddasz
 Z rolki @arshan.adili „How users break your app's SEARCH”. Kolumna z oczekiwanym wynikiem jest dopisana.

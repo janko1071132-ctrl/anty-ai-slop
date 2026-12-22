@@ -19,7 +19,7 @@ Autor radzi zacząć od trzech najłatwiejszych: cyfry tabelaryczne (18), stany 
 - **Promień wewnętrzny = zewnętrzny − odstęp (14).** Karta 24 px z odstępem 8 px ma w środku element o promieniu 16 px. Gdy wynik jest zerowy lub ujemny, daj 0 albo mały promień z systemu.
 - **Popraw kontrast tekstu (15).** Minimum WCAG AA: 4,5:1 dla zwykłego tekstu, 3:1 dla dużego (od 24 px albo od 18,66 px pogrubionego). Najczęściej zawodzi jasnoszary tekst pomocniczy.
 - **Łam nagłówki świadomie (16).** Jedno słowo w ostatniej linii wygląda na przypadek. `text-wrap: balance` na nagłówkach, potem sprawdź na telefonie.
-- **Wyrównuj okiem, nie pikselami (17).** Trójkąt „play” wyśrodkowany matematycznie wygląda na przesunięty w lewo, więc przesuń go o 1/6 szerokości w prawo: `translate: calc(100% / 6)` (wzór @ariakitjs). `viewBox` ikony musi być przycięty do samego trójkąta.
+- **Wyrównuj okiem, nie pikselami (17).** Trójkąt „play” wyśrodkowany matematycznie wygląda na przesunięty w lewo, więc przesuń go o 1/6 szerokości w prawo: `translate: calc(100% / 6)` (wzór @ariakitjs). `viewBox` ikony musi być przycięty do samego trójkąta. Tak samo ikona ciężka u dołu, np. pobieranie: podnieś ją, w filmie @charles.unemployed o 2 px (góra 10, dół 14 zamiast 12 i 12).
 - **Cyfry tabelaryczne (18).** `font-variant-numeric: tabular-nums` w tabelach, licznikach i kwotach, które się zmieniają. Bez tego liczba skacze na boki. Krój musi mieć takie cyfry, a gdy zmienia się ich liczba (9 na 10), potrzebne jest też wyrównanie do prawej albo stała szerokość.
 
 ## Stany
@@ -62,6 +62,12 @@ Z rolki @uxy.app. Dwa ostatnie punkty są dopisane.
 - **Co wyróżnić**: autor wyróżnia „Anuluj przejazd”. Gdy skutku nie da się cofnąć, użyj koloru ostrzegawczego, a fokus na start daj bezpiecznej opcji.
 - **„Zapisać zmiany?”** potrzebuje dwóch nazwanych wyjść, „Zapisz” i „Odrzuć”. Sam krzyżyk nie mówi, co stanie się ze zmianami.
 
+Z rolki @luiginunesbiz o oknach „Are you sure?”:
+
+- **Nazwij rzecz, która zniknie**: „Trwale usunie plik »Project brief.pdf«”, a nie „Tej operacji nie można cofnąć”.
+- **Tekst do lewej, przyciski do prawej.** Wyśrodkowane okno ma w każdym wierszu inny początek.
+- **Bezpieczny przycisk pierwszy**, usuwający na końcu: „Anuluj”, „Usuń plik”. „Anuluj” jest tu jasne, bo sama czynność nie jest anulowaniem.
+
 ## Odstępy w przycisku
 Z rolki @ariakitjs. Przy `padding: 8px 16px` boki wyglądają na inne niż góra, bo wiersz ma nad literami własny zapas. Policz go:
 
@@ -77,6 +83,8 @@ button .icon { height: 1lh; aspect-ratio: 1; margin-inline: calc(var(--py) - var
 ```
 
 Odstęp jest wtedy równy z każdej strony liter i ikony, przy każdym rozmiarze tekstu.
+
+Strzałka obok napisu: plik ikony ma zwykle własny pusty margines i dokłada go do odstępu. Daj mniej po stronie ikony (@charles.unemployed: 12 px przy tekście, 9 px przy strzałce) albo przytnij `viewBox`.
 
 ## Typografia w CSS
 Z opisu posta @charles.unemployed (zasady typografii dla agenta). Uwagi o polskim tekście i dostępności są dopisane.
@@ -100,7 +108,7 @@ Z posta @charles.unemployed. Zastrzeżenia są dopisane.
 - **Gradienty** `linear-gradient(90deg in oklch, …)` nie szarzeją w środku. Przy odległych barwach przechodzą jednak przez dodatkowe kolory; wtedy użyj `in oklab`.
 - **Ikony**: grubość linii dopasuj do grubości tekstu obok.
 - **Karuzela**: miękkie krawędzie przez `mask: linear-gradient(90deg, transparent, black 15% 85%, transparent)`.
-- **Tryb ciemny**: głębię pokazuj jaśniejszą powierzchnią, bo cienia prawie nie widać.
+- **Tryb ciemny**: to nie odwrócone kolory trybu jasnego. Im bliżej użytkownika, tym jaśniej: tło najciemniejsze, karty jaśniejsze, okna i arkusze najjaśniejsze, np. `#000`, `#1c1c1e`, `#2c2c2e` jak w systemie Apple. Cienia prawie nie widać.
 - **Sekcja na cały ekran**: nie `100vh`, bo na telefonie wychodzi poza widok. Autor podaje `100dvh`, ale ta wartość zmienia się przy przewijaniu i układ może skakać. Dla hero bezpieczniejsze jest `min-height: 100svh`.
 - **Zdjęcie produktu na białym tle**: `mix-blend-mode: multiply` ukrywa biel, ale tylko na jasnym tle. Na ciemnym potrzebny jest plik z przezroczystością.
 

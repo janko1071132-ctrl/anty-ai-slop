@@ -17,7 +17,7 @@ Kroki są pogrupowane; w nawiasie numer z rolki. Przykłady pokazują zasadę. N
 - **Popraw sierotę** (8): jedno słowo w ostatniej linii nagłówka. `text-wrap: balance`, a w polskim także twarda spacja po „i”, „w”, „z”, „o”, „a”, „u”.
 - **Nazwij przycisk po tym, co się stanie** (13): „See summer dates” zamiast „Start Your Journey”.
 - **Jeden przycisk** (14): druga akcja najwyżej jako zwykły link.
-- **Logo to słowo** (16): nazwa dobrym krojem zamiast emoji lub ikonki w gradiencie.
+- **Logo to słowo** (16): nazwa dobrym krojem zamiast emoji lub ikonki w gradiencie. Gdy potrzebny jest znak, zrób szkice i trzy wersje wektorowe, a potem sprawdź każdą w 16 px i w jednym kolorze (@tunestechtips; 16 px dopisane).
 
 **Dowody i detale**
 - **Usuń karty z emoji** (9), a w ich miejsce daj **prawdziwe liczby** (10): jedna karta konkretnej oferty (trasa, dystans, przewyższenie, noclegi, cena od).
