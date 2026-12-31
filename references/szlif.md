@@ -8,6 +8,7 @@ Autor radzi zacząć od trzech najłatwiejszych: cyfry tabelaryczne (18), stany 
 - **Powiększ główną funkcję (7).** Trzy równe karty zamień na jedną dużą i dwie mniejsze obok. Najpierw zdecyduj, która jest najważniejsza.
 - **Wyróżnij jeden przycisk (10).** W cenniku dwa pełne przyciski „Start 14-day trial” walczyły o uwagę. Pełny zostaje przy polecanym planie, drugi dostaje sam obrys.
 - **Dodaj kolor akcentu (11).** Czarny „Save changes” dostał kolor marki, a „Cancel” został szary. Jeden akcent, tylko na głównej akcji.
+- **Odstęp mówi, co do czego należy** (rolka @metic.studio_official; wnioski dopisane). Autor zmierzył na apple.com/mac: 144 px nad sekcją (112 na telefonie), 48 px pod nagłówkiem, 20 px między kartami, treść do 1260 px. Weź z tego proporcję, nie liczby: nad nagłówkiem wyraźnie więcej niż pod nim (tu 3 razy), a między kartami najmniej. Wtedy widać, że nagłówek należy do tego, co pod nim. Użyj tych samych trzech wartości w każdej sekcji i sprawdź, czy dolny odstęp jednej sekcji nie dodaje się do górnego następnej. Dotyczy stron. W panelach i narzędziach takie odstępy tylko wydłużą przewijanie.
 - **Usuń zbędne etykiety (2).** Napis „FAQ” nad nagłówkiem „Questions, answered.” mówi to samo drugi raz.
 
 ## Spójność
