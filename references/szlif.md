@@ -109,6 +109,9 @@ Z posta @charles.unemployed. Zastrzeżenia są dopisane.
 - **Palety w OKLCH**: równa wartość L wygląda równie jasno, czego HSL nie daje.
 - **Gradienty** `linear-gradient(90deg in oklch, …)` nie szarzeją w środku. Przy odległych barwach przechodzą jednak przez dodatkowe kolory; wtedy użyj `in oklab`.
 - **Ikony**: grubość linii dopasuj do grubości tekstu obok.
+- **Gładkie rogi jak w systemie Apple** (rolka @metic.studio_official; mnożnik i zastrzeżenia dopisane): zwykły `border-radius` skleja prostą z łukiem koła, a „squircle” wchodzi w zakręt stopniowo. Sama podmiana kształtu daje róg wyraźnie bardziej kanciasty, więc zwiększ promień około 1,8 raza:
+  `.karta { border-radius: 24px }` `@supports (corner-shape: squircle) { .karta { border-radius: 44px; corner-shape: squircle } }`
+  Działa od Chrome i Edge 139 oraz Safari 27.3, w Firefoksie jeszcze nie (dane MDN, grudzień 2026). Reszta zobaczy zwykły róg i to wystarczy, nie dokładaj do tego biblioteki. Różnicę widać na dużych kartach, zdjęciach i ikonach aplikacji, a poniżej ok. 12 px prawie wcale. Pigułek i kółek nie ruszaj, bo przestaną być okrągłe. W Figmie: Corner Smoothing 60%.
 - **Karuzela**: miękkie krawędzie przez `mask: linear-gradient(90deg, transparent, black 15% 85%, transparent)`.
 - **Tryb ciemny**: to nie odwrócone kolory trybu jasnego. Im bliżej użytkownika, tym jaśniej: tło najciemniejsze, karty jaśniejsze, okna i arkusze najjaśniejsze, np. `#000`, `#1c1c1e`, `#2c2c2e` jak w systemie Apple. Cienia prawie nie widać.
 - **Sekcja na cały ekran**: nie `100vh`, bo na telefonie wychodzi poza widok. Autor podaje `100dvh`, ale ta wartość zmienia się przy przewijaniu i układ może skakać. Dla hero bezpieczniejsze jest `min-height: 100svh`.
