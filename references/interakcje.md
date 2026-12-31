@@ -115,6 +115,47 @@ Z rolki @uxy.app. Odpowiedź o „Wyloguj” jest dopisana.
 - **Strzałka znaczy „otwiera ekran”.** „Wyloguj” to akcja, więc bez strzałki.
 - **„Usuń konto” na samym dole, na czerwono i bez strzałki.** Po kliknięciu potwierdzenie, patrz `szlif.md`.
 
+## Menu otwierane najechaniem
+Z rolki @ariakitjs o trzech sposobach na podmenu, które znika, gdy jedziesz do niego kursorem na skos. Kod i punkty o klawiaturze i dotyku są dopisane, a kod sprawdzony w Chromium.
+
+- **Opóźnione zamykanie** (np. 500 ms): działa, ale całe menu robi się ospałe.
+- **Bezpieczny trójkąt** (kursor i bliższy bok podmenu): gdy zatrzymasz się w środku, pozycja pod kursorem nie reaguje. Przy karcie pod długim linkiem kursor od razu z niego wypada.
+- **Pięć punktów i 50 ms**: obszar między kursorem a wszystkimi czterema rogami podmenu, liczony od nowa przy każdym ruchu. Jedziesz w środku: zostaje otwarte. Wyjedziesz: zamyka się od razu. Staniesz w środku na 50 ms: reaguje to, co pod kursorem. Działa tak samo dla podmenu, paska nawigacji i kart po najechaniu.
+
+```js
+// otworz(wyzwalacz) pokazuje panel i go zwraca, zamknij(panel) go chowa. Wyzwalacz ma aria-haspopup.
+function menuNaNajechanie(korzen, otworz, zamknij) {
+  let wyzwalacz, panel, ost, zegar;
+  const wTrojkacie = (p, a, b, c) => {
+    const s = (q, r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x), d = [s(a, b), s(b, c), s(c, a)];
+    return !(d.some(v => v < 0) && d.some(v => v > 0));
+  };
+  const poDrodze = p => {   // kursor i cztery rogi panelu
+    const r = panel.getBoundingClientRect(), g = [[r.left, r.top], [r.right, r.top], [r.right, r.bottom], [r.left, r.bottom]].map(([x, y]) => ({ x, y }));
+    return g.some((b, i) => wTrojkacie(p, ost, b, g[(i + 1) % 4]));
+  };
+  const oddaj = cel => {
+    if (panel) zamknij(panel);
+    wyzwalacz = cel?.closest('[aria-haspopup]'); if (!korzen.contains(wyzwalacz)) wyzwalacz = null;
+    panel = wyzwalacz && otworz(wyzwalacz);
+  };
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;   // dotyk otwiera kliknięciem
+    clearTimeout(zegar); const p = { x: e.clientX, y: e.clientY };
+    const drzenie = ost && Math.hypot(p.x - ost.x, p.y - ost.y) <= 3;   // ręka drgnęła, to jeszcze nie ruch
+    if (!panel) oddaj(e.target);
+    else if (!wyzwalacz.contains(e.target) && !panel.contains(e.target)) drzenie || poDrodze(p) ? zegar = setTimeout(oddaj, 50, e.target) : oddaj(e.target);
+    if (!drzenie) ost = p;
+  });
+  document.documentElement.addEventListener('pointerleave', () => { clearTimeout(zegar); oddaj(); });
+}
+```
+
+- Najechanie nie może być jedyną drogą. To samo menu otwiera kliknięcie, dotyk, Enter i strzałki, a zamyka Escape. Połącz to z powyższym kodem tak, żeby oba sposoby znały to samo otwarte menu.
+- Jeśli projekt ma już bibliotekę menu (np. Ariakit, Floating UI, Radix), użyj jej wbudowanej obsługi.
+- Trzy poziomy menu to znak, że lepsza będzie osobna strona albo wyszukiwarka.
+- Test: jedź na skos do ostatniej pozycji, stań w połowie drogi, wyjedź w bok.
+
 ## Próba na wielu telefonach
 Pomysł z rolki @arshan.adili o narzędziu `mobile-agent-testers`. Samego narzędzia nie sprawdzano, a listę ustawień dopisano. Otwórz każdy ważny ekran w tych układach i zrób zrzut:
 
