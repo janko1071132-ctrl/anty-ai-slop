@@ -48,6 +48,7 @@ LINE_PATTERNS = [
     ("T marketing", r"\bodkryj\b|\bzanurz się\b|\bodblokuj\b|na wyższy poziom|pełen potencjał|pełnię potencjału", I, "marketingowy czasownik"),
     ("T fałszywy kontrast", r"nie tylko\b[^.!?\n]{0,80}\bale (także|również|też)|not (just|only)\b[^.!?\n]{0,80}\bbut\b|nie chodzi o\b[^.!?\n]{0,60}chodzi o|to (coś )?więcej niż", I, "konstrukcja 'nie tylko X, ale Y' / 'to nie X, to Y'"),
     ("T ceremonia", r"\bpodsumowując\b|\breasumując\b|mam nadzieję, że (to )?(pomoże|się przyda)|czy chcesz, żebym|świetne pytanie|\bin conclusion\b|i hope this helps|great question", I, "ceremonia: wytnij"),
+    ("T pożyczony autorytet", r"\b(eksperci|specjaliści|badania) (twierdzą|podkreślają|pokazują|wskazują|dowodzą)\b|\b(experts|studies) (say|agree|show|suggest)\b", I, "powołanie się na nikogo: podaj źródło albo wytnij"),
     ("T kalka", r"robi(ć)? sens|na koniec dnia|adresowa\w+ (problem|kwesti)", I, "kalka z angielskiego"),
 ]
 

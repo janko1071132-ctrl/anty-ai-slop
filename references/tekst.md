@@ -39,22 +39,35 @@ Wyrzuć albo zastąp konkretem. Pełna lista w `wzorce.md`; najczęstsze:
 - Zachowaj głos autora: jeśli tekst użytkownika jest potoczny, z literówkami w stylu, z jego powiedzonkami, nie wygładzaj go na korpo. Poprawiaj tiki, nie osobowość.
 - Nie wymyślaj faktów ani "osobistych anegdot", żeby brzmiało ludzko. Jeśli brakuje konkretu, zostaw `[tu wstaw przykład]` albo zapytaj.
 
-## Przykład
-
-**Przed:**
-> W dzisiejszym dynamicznym świecie marketingu treści odgrywają kluczową rolę 🚀. To nie tylko sposób na komunikację — to prawdziwy game-changer, który pozwala budować zaangażowanie, zaufanie i lojalność. Warto zauważyć, że… Podsumowując: inwestuj w content!
-
-**Po:**
-> Klienci kupują od marek, które znają. Najtańszy sposób, żeby cię poznali, to pisać regularnie o tym, na czym się znasz. Nam dwa wpisy tygodniowo przez pół roku dały więcej zapytań niż reklamy na Facebooku.
-
-(Liczby w "po" pochodzą od użytkownika; jeśli ich nie ma, nie zmyślaj, tylko zostaw miejsce do uzupełnienia.)
-
 ### 5. Tiki z rolki o designie, które dotyczą copy
 - Słowa **„quiet”** i **„real”** (EN) oraz ich polskie odpowiedniki w tej roli („cicha moc”, „prawdziwa praca”, „dla tych, którzy naprawdę…”).
 - **Zdania z dwóch słów** jako slogan: „One gateway. Every agent.”, „Jedna bramka. Każdy agent.”
 - **Zmyślone statystyki**: „97,29% dostępności”, „12 mld+ zapytań”. Tylko liczby od użytkownika.
 - **Interpunkty** między słowami: `A · B · C`.
 - **Strzałki** `→` `↗` doklejane do każdego wezwania do działania.
+
+### 6. Wzorce z listy Wikipedii „Signs of AI writing”
+Za skillem [humanizer](https://github.com/blader/humanizer) (Siqi Chen, MIT), który czerpie z tej listy. Polskie przykłady są dopisane.
+- **Pożyczony autorytet**: „eksperci twierdzą”, „badania pokazują”. Podaj kto i co powiedział albo wytnij.
+- **Nadęte znaczenie**: zwykła zmiana opisana jako przełom, kamień milowy, nowy rozdział. Zostaw sam fakt.
+- **Doklejone imiesłowy**: „…, podkreślając zaangażowanie firmy”, „…, co odzwierciedla rosnący popyt”. Skończ zdanie na fakcie.
+- **Unikanie „jest” i „ma”**: „stanowi”, „pełni rolę”, „oferuje”, „może poszczycić się”. Napisz „jest”, „ma”.
+- **Spór z nikim**: „nie twierdzę, że…”, „ktoś mógłby powiedzieć…”. Wytnij, jeśli nikt takiego zarzutu nie postawił.
+- **Nagłówek powtórzony w pierwszym zdaniu**: pod „Cennik” nie pisz „Cena jest ważna”.
+- **Tekst o tekście**: „poniższa tabela przedstawia”, „w tym artykule omówimy”. Od razu podaj treść.
+
+Jedno trafienie niczego nie dowodzi, ludzie też piszą „ponadto”. Liczy się nagromadzenie. Nie orzekaj na tej podstawie, że ktoś użył AI.
+
+### 7. Co zostaje nietknięte
+Cytaty co do znaku, nazwy, daty, liczby, prośby, terminy, wyjątki i siła wniosku. „Może wzrosnąć” nie zmienia się w „wzrośnie”.
+
+## Głos użytkownika i nauka z poprawek
+Z rolki @burylogabriel i komentarza pod nią (@broda_ai). Lista zakazów mówi, co wyciąć, ale nie, jak ten człowiek pisze.
+
+1. **Wzór**: przy większym tekście poproś o 2–3 rzeczy, które użytkownik sam napisał. Weź z nich rytm, słowa i interpunkcję, ale nie fakty. Wzór wygrywa z listą tików.
+2. **Porównanie**: gdy użytkownik odeśle poprawioną wersję, zestaw ją ze swoją zdanie po zdaniu.
+3. **Reguła**: z powtarzających się zmian zrób krótkie zasady, np. „woli potoczniejsze słowo: »działać samo« zamiast »chodzić samo«”, „ucina ozdobne ostatnie zdanie”, „pisze nazwę narzędzia zamiast »AI«”. Jednorazowa poprawka to jeszcze nie reguła.
+4. **Zapis**: pokaż te zasady i zaproponuj dopisanie do pliku użytkownika, np. `moj-styl.md` w projekcie. Czytaj go przed następnym tekstem. Bez miejsca na plik podaj zasady do skopiowania.
 
 ## Przykład
 

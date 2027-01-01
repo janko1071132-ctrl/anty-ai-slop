@@ -73,6 +73,18 @@ Z drugiej rolki @theecommguy „10 design tips for better UX and UI”. Pominię
 
 - **Cena i przycisk zakupu zostają na ekranie** przy przewijaniu: `position: sticky; bottom: 0`. Pasek nie może zasłaniać treści.
 - **Pełna kwota już w koszyku**, z dostawą i podatkiem, także na przycisku: „Do kasy, 75,70 zł”. Gdy adres nie jest znany, napisz „dostawa od…”.
+- **Karta produktu do lewej, nie na środku** (rolka @luiginunesbiz; zastrzeżenia dopisane). Przy wyśrodkowaniu każda linia zaczyna się gdzie indziej i oko za każdym razem szuka początku. Kolejność zmian z filmu:
+  1. Nazwa, opis, cena i przycisk mają jedną wspólną lewą krawędź.
+  2. Nazwa i opis stoją blisko siebie, a cena z przyciskiem tworzą osobną grupę.
+  3. Cena po lewej i „Kup” po prawej, w jednym rzędzie na dole karty.
+  4. Dodatek, np. „Widok 360°”, przechodzi na róg zdjęcia i nie konkuruje z zakupem.
+  5. Kilka zdjęć w karcie, w tym zbliżenia detali. Kropki pokazują, ile ich jest. Zdjęcia zmienia użytkownik, także z klawiatury, nigdy same.
+
+  W siatce kart nazwa pod zdjęciem jest bezpieczniejsza niż nad nim, bo długa nazwa nie przesunie zdjęcia względem sąsiadów. Rząd z ceną przyklej do dołu (`margin-top: auto` w karcie z `display: flex; flex-direction: column`). Wyśrodkowanie zostaw dla jednego produktu z krótkim hasłem na cały ekran.
+- **Cena na karcie produktu nie krzyczy** (rolka @metic.studio_official; zastrzeżenia dopisane). Autor zmierzył 326 kart w sklepie Apple: nazwa 28 px i waga 600, cena 14 px i waga 400, w kolorze nazwy, bez czerwieni. Weź z tego hierarchię: najpierw nazwa, potem spokojna cena, w tym samym miejscu na każdej karcie. Nie bierz 14 px na ślepo. Apple sprzedaje rzeczy, których ceny ludzie znają, a gdy klient porównuje oferty lub kupuje najtańszą, cena ma być widoczna od razu, co najmniej wielkości zwykłego tekstu.
+- **Korzyść nie większa niż koszt**: w tym samym sklepie „do 1200 $ za stary telefon” ma 28 px, a cena 14 px. Tego nie kopiuj. Kwota do zapłaty i warunek („do”, „przy umowie na 24 miesiące”) mają być tak samo czytelne jak zachęta.
+- **Zapis ceny po polsku**: „1199 zł”, „12 999 zł”, z twardą spacją przed „zł”. Pełne kwoty bez „,00”, chyba że obok stoją ceny z groszami. Autor powołuje się na badanie, że przecinek w „$1,199” zawyża odczucie ceny; dotyczy zapisu amerykańskiego.
+- **Czerwień i przekreślona cena** tylko przy prawdziwej obniżce. W UE trzeba wtedy podać najniższą cenę z 30 dni przed obniżką.
 - **Podgląd na żywo**: grawer i kolor widać na produkcie w trakcie pisania, bez „Zapisz i zobacz”.
 - **Podpisy pod ikonami** w dolnym pasku.
 - **Adres wypełnia przeglądarka**: `autocomplete="street-address"`, `address-level2` (miasto), `postal-code`.
@@ -114,6 +126,47 @@ Z rolki @uxy.app. Odpowiedź o „Wyloguj” jest dopisana.
 - **Wartość w wierszu**: „Język: polski”, żeby nikt nie otwierał ekranu tylko po to, by sprawdzić.
 - **Strzałka znaczy „otwiera ekran”.** „Wyloguj” to akcja, więc bez strzałki.
 - **„Usuń konto” na samym dole, na czerwono i bez strzałki.** Po kliknięciu potwierdzenie, patrz `szlif.md`.
+
+## Menu otwierane najechaniem
+Z rolki @ariakitjs o trzech sposobach na podmenu, które znika, gdy jedziesz do niego kursorem na skos. Kod i punkty o klawiaturze i dotyku są dopisane, a kod sprawdzony w Chromium.
+
+- **Opóźnione zamykanie** (np. 500 ms): działa, ale całe menu robi się ospałe.
+- **Bezpieczny trójkąt** (kursor i bliższy bok podmenu): gdy zatrzymasz się w środku, pozycja pod kursorem nie reaguje. Przy karcie pod długim linkiem kursor od razu z niego wypada.
+- **Pięć punktów i 50 ms**: obszar między kursorem a wszystkimi czterema rogami podmenu, liczony od nowa przy każdym ruchu. Jedziesz w środku: zostaje otwarte. Wyjedziesz: zamyka się od razu. Staniesz w środku na 50 ms: reaguje to, co pod kursorem. Działa tak samo dla podmenu, paska nawigacji i kart po najechaniu.
+
+```js
+// otworz(wyzwalacz) pokazuje panel i go zwraca, zamknij(panel) go chowa. Wyzwalacz ma aria-haspopup.
+function menuNaNajechanie(korzen, otworz, zamknij) {
+  let wyzwalacz, panel, ost, zegar;
+  const wTrojkacie = (p, a, b, c) => {
+    const s = (q, r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x), d = [s(a, b), s(b, c), s(c, a)];
+    return !(d.some(v => v < 0) && d.some(v => v > 0));
+  };
+  const poDrodze = p => {   // kursor i cztery rogi panelu
+    const r = panel.getBoundingClientRect(), g = [[r.left, r.top], [r.right, r.top], [r.right, r.bottom], [r.left, r.bottom]].map(([x, y]) => ({ x, y }));
+    return g.some((b, i) => wTrojkacie(p, ost, b, g[(i + 1) % 4]));
+  };
+  const oddaj = cel => {
+    if (panel) zamknij(panel);
+    wyzwalacz = cel?.closest('[aria-haspopup]'); if (!korzen.contains(wyzwalacz)) wyzwalacz = null;
+    panel = wyzwalacz && otworz(wyzwalacz);
+  };
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;   // dotyk otwiera kliknięciem
+    clearTimeout(zegar); const p = { x: e.clientX, y: e.clientY };
+    const drzenie = ost && Math.hypot(p.x - ost.x, p.y - ost.y) <= 3;   // ręka drgnęła, to jeszcze nie ruch
+    if (!panel) oddaj(e.target);
+    else if (!wyzwalacz.contains(e.target) && !panel.contains(e.target)) drzenie || poDrodze(p) ? zegar = setTimeout(oddaj, 50, e.target) : oddaj(e.target);
+    if (!drzenie) ost = p;
+  });
+  document.documentElement.addEventListener('pointerleave', () => { clearTimeout(zegar); oddaj(); });
+}
+```
+
+- Najechanie nie może być jedyną drogą. To samo menu otwiera kliknięcie, dotyk, Enter i strzałki, a zamyka Escape. Połącz to z powyższym kodem tak, żeby oba sposoby znały to samo otwarte menu.
+- Jeśli projekt ma już bibliotekę menu (np. Ariakit, Floating UI, Radix), użyj jej wbudowanej obsługi.
+- Trzy poziomy menu to znak, że lepsza będzie osobna strona albo wyszukiwarka.
+- Test: jedź na skos do ostatniej pozycji, stań w połowie drogi, wyjedź w bok.
 
 ## Próba na wielu telefonach
 Pomysł z rolki @arshan.adili o narzędziu `mobile-agent-testers`. Samego narzędzia nie sprawdzano, a listę ustawień dopisano. Otwórz każdy ważny ekran w tych układach i zrób zrzut:

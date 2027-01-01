@@ -16,6 +16,8 @@ Słowa same w sobie nie są zakazane. Problemem jest ich nagromadzenie i użycie
 
 **Zakończenia:** Podsumowując · Reasumując · Na zakończenie · Mam nadzieję, że to pomoże · Daj znać, jeśli… · Czy chcesz, żebym…
 
+**Pożyczony autorytet i nadęcie:** eksperci twierdzą / podkreślają · badania pokazują (bez źródła) · kamień milowy · nowy rozdział · odgrywa kluczową rolę · podkreślając · odzwierciedlając · stanowi (= jest) · może poszczycić się
+
 **Kalki:** robić sens · na koniec dnia · adresować (problem) · dedykowany (= przeznaczony) · w temacie · aplikować (na stanowisko) · bazować na
 
 **Wazelina:** Świetne pytanie · Doskonały pomysł · Oczywiście! · Absolutnie!
