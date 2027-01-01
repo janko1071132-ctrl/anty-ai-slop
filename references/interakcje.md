@@ -73,6 +73,14 @@ Z drugiej rolki @theecommguy „10 design tips for better UX and UI”. Pominię
 
 - **Cena i przycisk zakupu zostają na ekranie** przy przewijaniu: `position: sticky; bottom: 0`. Pasek nie może zasłaniać treści.
 - **Pełna kwota już w koszyku**, z dostawą i podatkiem, także na przycisku: „Do kasy, 75,70 zł”. Gdy adres nie jest znany, napisz „dostawa od…”.
+- **Karta produktu do lewej, nie na środku** (rolka @luiginunesbiz; zastrzeżenia dopisane). Przy wyśrodkowaniu każda linia zaczyna się gdzie indziej i oko za każdym razem szuka początku. Kolejność zmian z filmu:
+  1. Nazwa, opis, cena i przycisk mają jedną wspólną lewą krawędź.
+  2. Nazwa i opis stoją blisko siebie, a cena z przyciskiem tworzą osobną grupę.
+  3. Cena po lewej i „Kup” po prawej, w jednym rzędzie na dole karty.
+  4. Dodatek, np. „Widok 360°”, przechodzi na róg zdjęcia i nie konkuruje z zakupem.
+  5. Kilka zdjęć w karcie, w tym zbliżenia detali. Kropki pokazują, ile ich jest. Zdjęcia zmienia użytkownik, także z klawiatury, nigdy same.
+
+  W siatce kart nazwa pod zdjęciem jest bezpieczniejsza niż nad nim, bo długa nazwa nie przesunie zdjęcia względem sąsiadów. Rząd z ceną przyklej do dołu (`margin-top: auto` w karcie z `display: flex; flex-direction: column`). Wyśrodkowanie zostaw dla jednego produktu z krótkim hasłem na cały ekran.
 - **Cena na karcie produktu nie krzyczy** (rolka @metic.studio_official; zastrzeżenia dopisane). Autor zmierzył 326 kart w sklepie Apple: nazwa 28 px i waga 600, cena 14 px i waga 400, w kolorze nazwy, bez czerwieni. Weź z tego hierarchię: najpierw nazwa, potem spokojna cena, w tym samym miejscu na każdej karcie. Nie bierz 14 px na ślepo. Apple sprzedaje rzeczy, których ceny ludzie znają, a gdy klient porównuje oferty lub kupuje najtańszą, cena ma być widoczna od razu, co najmniej wielkości zwykłego tekstu.
 - **Korzyść nie większa niż koszt**: w tym samym sklepie „do 1200 $ za stary telefon” ma 28 px, a cena 14 px. Tego nie kopiuj. Kwota do zapłaty i warunek („do”, „przy umowie na 24 miesiące”) mają być tak samo czytelne jak zachęta.
 - **Zapis ceny po polsku**: „1199 zł”, „12 999 zł”, z twardą spacją przed „zł”. Pełne kwoty bez „,00”, chyba że obok stoją ceny z groszami. Autor powołuje się na badanie, że przecinek w „$1,199” zawyża odczucie ceny; dotyczy zapisu amerykańskiego.
